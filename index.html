@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Secret Santa 2026 · Pass the blessing</title>
-<meta name="description" content="Scan, send what you can, then make your own Secret Santa story in 10 seconds. Template by @ameltaps.">
-<meta property="og:title" content="Ram's Secret Santa 2026 · Pass the blessing">
-<meta property="og:description" content="Make your own Secret Santa QR story in 10 seconds. Template by @ameltaps.">
+<meta name="description" content="Ram's Secret Santa 2026. Big or small, every blessing counts. @ameltaps">
+<meta property="og:title" content="Ram's Secret Santa 2026 🎅">
+<meta property="og:description" content="Big or small, every blessing counts. @ameltaps">
 <meta property="og:image" content="https://getapis.github.io/secret-santa/img/hero.jpg">
 <meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --night:#0a0d12; --night2:#121821; --cream:#f5efe4; --gold:#f2c46d; --teal:#2ec4b6; --red:#d6333f; --mute:#a9b4bf;
-  }
+  :root{--night:#0a0d12;--cream:#f5efe4;--gold:#f2c46d;--teal:#2ec4b6;--mute:#a9b4bf}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:Inter,system-ui,sans-serif;background:var(--night);color:var(--cream);line-height:1.5;overflow-x:hidden}
@@ -30,24 +28,22 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 24px;font:800 15px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
   .btn:active{transform:scale(.96)}
   .btn-gold{background:var(--gold);color:var(--night)}
-  .btn-red{background:var(--red);color:#fff}
   .btn-ghost{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid rgba(245,239,228,.3)}
+  .btn-ig{color:#fff;background:linear-gradient(90deg,#f58529,#dd2a7b 45%,#8134af 75%,#515bd4)}
   .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
 
   /* hero */
   .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-  .hero .bg{position:absolute;left:0;right:0;top:0;height:66%;background:url(img/hero.jpg) center 35%/cover;transform:scale(1.08);animation:kb 18s ease-out forwards}
+  .hero .bg{position:absolute;left:0;right:0;top:0;height:68%;background:url(img/hero.jpg) center 35%/cover;transform:scale(1.08);animation:kb 18s ease-out forwards}
   @keyframes kb{to{transform:scale(1)}}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,18,.1) 0%,rgba(10,13,18,.2) 30%,var(--night) 64%)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,18,.1) 0%,rgba(10,13,18,.2) 32%,var(--night) 66%)}
   @media(min-width:700px){.hero .bg{height:100%}.hero::after{background:linear-gradient(180deg,rgba(10,13,18,.2),rgba(10,13,18,.45) 45%,var(--night) 95%)}}
-  .hero .wrap{position:relative;z-index:2;padding-bottom:44px;text-align:center;width:100%}
-  .hero h1{font-size:clamp(64px,20vw,120px);margin:10px 0 6px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:48px;text-align:center;width:100%}
+  .hero h1{font-size:clamp(64px,20vw,120px);margin:10px 0 10px;text-shadow:0 6px 40px rgba(0,0,0,.5)}
   .hero h1 span{color:var(--gold)}
-  .count{display:inline-flex;gap:8px;align-items:center;margin:10px 0 4px;padding:8px 14px;border-radius:999px;background:rgba(10,13,18,.6);border:1px solid rgba(242,196,109,.4);font-weight:700;font-size:14px;backdrop-filter:blur(6px)}
+  .hero .sub{font-size:17px;color:var(--cream);opacity:.9}
+  .count{display:inline-flex;gap:8px;align-items:center;margin:16px 0 0;padding:8px 14px;border-radius:999px;background:rgba(10,13,18,.6);border:1px solid rgba(242,196,109,.4);font-weight:700;font-size:14px;backdrop-filter:blur(6px)}
   .count b{color:var(--gold);font-variant-numeric:tabular-nums}
-  .rules{list-style:none;margin:20px auto 0;display:grid;gap:8px;max-width:380px;text-align:left}
-  .rules li{background:rgba(10,13,18,.6);border:1px solid rgba(242,196,109,.25);border-radius:14px;padding:11px 15px;font-size:15px;backdrop-filter:blur(6px)}
-  .rules b{color:var(--gold);margin-right:8px}
 
   /* QR */
   .tabs{display:flex;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
@@ -57,7 +53,6 @@
   .qrcard .w{font:800 12px Inter;letter-spacing:.22em;text-transform:uppercase;color:#777}
   .qrcard .n{font:800 19px Inter;margin:2px 0 12px}
   .qrcard img{width:100%;max-width:340px;max-height:540px;object-fit:contain;margin:0 auto;border-radius:10px}
-  .qrcard .ph{max-width:340px;aspect-ratio:1;margin:0 auto;border:2px dashed #ccc;border-radius:12px;display:grid;place-items:center;color:#999;font-size:14px}
   .hint{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
 
   /* wish list */
@@ -68,25 +63,6 @@
   .wish .item{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.06);font-weight:800}
   .wish .item i{font-style:normal;font-size:26px}
   .wish small{color:var(--mute)}
-
-  /* maker */
-  .maker{display:grid;gap:14px;margin-top:18px}
-  label{font-size:13px;font-weight:700;color:var(--mute);display:block;margin-bottom:6px}
-  input[type=text],select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(245,239,228,.22);background:rgba(255,255,255,.05);color:var(--cream);font:16px Inter}
-  select option{color:#111}
-  .drop{border:2px dashed rgba(242,196,109,.55);border-radius:16px;padding:22px;text-align:center;cursor:pointer;background:rgba(242,196,109,.06)}
-  .drop b{color:var(--gold)}
-  .auto{font-size:13px;text-align:center;color:var(--teal);font-weight:700;min-height:18px}
-  details.fine{border:1px solid rgba(245,239,228,.15);border-radius:12px;padding:10px 14px;display:none}
-  details.fine.show{display:block}
-  details.fine summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--mute)}
-  details.fine .grid{display:grid;gap:10px;margin-top:10px}
-  input[type=range]{width:100%;accent-color:var(--gold)}
-  .preview{margin-top:8px;display:flex;justify-content:center}
-  #story{width:min(300px,78vw);aspect-ratio:9/16;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);background:var(--night2)}
-  .private{font-size:12px;color:var(--mute);text-align:center}
-  .iab{display:none;font-size:13px;background:rgba(46,196,182,.12);border:1px solid rgba(46,196,182,.4);border-radius:12px;padding:10px 14px}
-  .iab.show{display:block}
 
   /* travels */
   .strip{display:flex;gap:12px;width:max-content;animation:slide 60s linear infinite}
@@ -100,14 +76,12 @@
   .follow{text-align:center}
   .avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;padding:3px;background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
   .avatar img{width:100%;height:100%;border-radius:50%;border:3px solid var(--night);object-fit:cover}
-  .ig{display:inline-flex;align-items:center;gap:12px;margin-top:16px;padding:16px 26px;border-radius:999px;color:#fff;font:800 17px Inter;text-decoration:none;background:linear-gradient(90deg,#f58529,#dd2a7b 45%,#8134af 75%,#515bd4)}
-  .safe{font-size:13px;color:var(--mute);background:rgba(214,51,63,.1);border:1px solid rgba(214,51,63,.35);border-radius:14px;padding:14px 16px}
   footer{text-align:center;font-size:12px;color:var(--mute);padding:10px 0 40px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:var(--cream);color:var(--night);padding:12px 20px;border-radius:999px;font-weight:800;transition:transform .3s;z-index:10;white-space:nowrap}
   .toast.show{transform:translateX(-50%) translateY(0)}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
   .modal.show{display:flex}
-  .modal img{max-height:72vh;border-radius:16px}
+  .modal img{max-height:72vh;border-radius:16px;background:#fff}
   .modal p{font-weight:800;text-align:center}
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
   .reveal.in{opacity:1;transform:none}
@@ -121,32 +95,27 @@
   <div class="wrap">
     <div class="kicker">🎅 Ram's Secret Santa 2026</div>
     <h1 class="display">Pass the <span>blessing.</span></h1>
+    <p class="sub">Big or small, every blessing counts. ❤️</p>
     <div class="count" id="count">⏳ <b>…</b></div>
-    <ol class="rules">
-      <li><b>01</b>Send a little to a QR below</li>
-      <li><b>02</b>Make your own story here in 10 seconds</li>
-      <li><b>03</b>Never post what you receive</li>
-    </ol>
     <div class="row">
-      <a class="btn btn-gold" href="#make">Make my story</a>
-      <a class="btn btn-ghost" href="#qr">Scan my QR</a>
+      <a class="btn btn-gold" href="#qr">🎁 Send a blessing</a>
+      <a class="btn btn-ghost igLink" href="https://instagram.com/ameltaps" target="_blank" rel="noopener">Follow @ameltaps</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-
   <section id="qr" class="reveal">
-    <div class="kicker">Step 1</div>
+    <div class="kicker">My QR codes</div>
     <h2 class="display">Send a blessing</h2>
-    <p class="lead">Save the QR, then scan it from your gallery in your app.</p>
+    <p class="lead">Pick your app. Save the QR, then scan it from your gallery.</p>
     <div class="tabs" id="tabs"></div>
     <div class="qrcard" id="qrcard"></div>
     <div class="row"><button class="btn btn-ghost" id="saveQr">⬇ Save this QR</button></div>
     <p class="hint">Transfer fees may apply. Thank you, truly. 🎄</p>
   </section>
 
-  <section class="reveal">
+  <section class="reveal" style="padding-top:8px">
     <div class="wish">
       <div class="kicker" style="color:var(--teal)">Ram's wish list</div>
       <h3>Dear Santa…</h3>
@@ -155,37 +124,6 @@
         <div class="item"><i>📱</i>iPhone</div>
       </div>
       <small>Or a coffee. Honestly, any blessing counts. ⚡</small>
-    </div>
-  </section>
-
-  <section id="make" class="reveal">
-    <div class="kicker">Step 2</div>
-    <h2 class="display">Make your story</h2>
-    <p class="lead">Upload a screenshot of your QR. It finds and crops the QR for you. Download it, post it, add the "Add yours" sticker.</p>
-    <div class="maker">
-      <div class="iab" id="iab">📲 <b>On Instagram?</b> Tap <b>•••</b> at the top, then <b>Open in external browser</b>, to save your story. Or long-press the image after you tap Download.</div>
-      <div class="drop" id="drop"><b>Tap to upload your QR</b><br><span style="font-size:13px;color:var(--mute)">GCash, Maya, GoTyme, BDO, BPI, any bank</span></div>
-      <input type="file" id="file" accept="image/*" hidden>
-      <div class="auto" id="auto"></div>
-      <details class="fine" id="fine">
-        <summary>Adjust the crop</summary>
-        <div class="grid">
-          <div><label>Zoom</label><input type="range" id="zoom" min="1" max="6" step="0.01" value="1"></div>
-          <div><label>Left / right</label><input type="range" id="ox" min="-0.5" max="0.5" step="0.002" value="0"></div>
-          <div><label>Up / down</label><input type="range" id="oy" min="-0.5" max="0.5" step="0.002" value="0"></div>
-        </div>
-      </details>
-      <div><label for="name">Name on the card (optional)</label><input type="text" id="name" maxlength="28" placeholder="e.g. Juan D."></div>
-      <div><label for="wallet">Wallet</label>
-        <select id="wallet"><option>GCash</option><option>Maya</option><option>GoTyme</option><option>BDO</option><option>BPI</option><option>Wise</option><option>InstaPay</option></select>
-      </div>
-      <div><label for="wishin">Your wish list (optional)</label><input type="text" id="wishin" maxlength="34" placeholder="e.g. Laptop or iPhone 😄"></div>
-      <div class="preview"><canvas id="story" width="1080" height="1920"></canvas></div>
-      <div class="row" style="margin-top:6px">
-        <button class="btn btn-red" id="dl">⬇ Download my story</button>
-        <button class="btn btn-ghost" id="sharePage">↗ Share this page</button>
-      </div>
-      <p class="private">🔒 Your QR stays on your phone. Nothing is uploaded.</p>
     </div>
   </section>
 
@@ -199,26 +137,23 @@
 
 <main class="wrap">
   <section class="follow reveal">
-    <div class="kicker">Step 3</div>
-    <h2 class="display">Say hi 👋</h2>
     <div class="avatar"><img src="img/avatar.jpg" alt="Ram"></div>
-    <p class="lead">I made this template for you.<br>Follow, and tag me when you post. I'll reshare. ⚡</p>
-    <a class="ig" id="igBtn" href="https://instagram.com/ameltaps" target="_blank" rel="noopener">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>
-      Follow @ameltaps
-    </a>
-  </section>
-
-  <section class="reveal">
-    <p class="safe"><b>Stay safe:</b> share a <i>receive</i> QR only. Never share your MPIN, OTP or login, and nobody needs them to send you money.</p>
+    <h2 class="display">Let's be friends 👋</h2>
+    <p class="lead">Thank you for stopping by.<br>Say hi on Instagram. I reply to every DM. ⚡</p>
+    <div class="row">
+      <a class="btn btn-ig igLink" href="https://instagram.com/ameltaps" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>
+        Follow @ameltaps
+      </a>
+      <button class="btn btn-ghost" id="sharePage">↗ Share</button>
+    </div>
   </section>
 </main>
-<footer>Merry Christmas · made by @ameltaps</footer>
+<footer>Merry Christmas & a blessed New Year · @ameltaps</footer>
 
-<div class="modal" id="modal"><p>Long-press the image and Save 🎁</p><img id="modalImg" alt="Your story"><button class="btn btn-ghost" id="modalClose">Close</button></div>
+<div class="modal" id="modal"><p>Long-press the QR and Save 🎁</p><img id="modalImg" alt="QR"><button class="btn btn-ghost" id="modalClose">Close</button></div>
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 /* ===== EDIT ME ===== */
 const MY_QRS = [
@@ -231,15 +166,14 @@ const TRAVELS = [
   ['athens','Athens'],['ride',''],['aberdeen','Aberdeen'],['island',''],['malta','Malta'],['peak',''],
   ['dundee','Scotland'],['beach',''],['greece','Greece'],['windmill',''],['garden','']
 ];
-const SITE = 'getapis.github.io/secret-santa';
-const HANDLE = '@ameltaps';
+const IG = 'ameltaps';
+const SITE = 'https://getapis.github.io/secret-santa/';
 /* =================== */
 
 const $ = s => document.querySelector(s);
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
 const isIG = /Instagram|FBAN|FBAV/i.test(navigator.userAgent);
 const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
-if(isIG) $('#iab').classList.add('show');
 
 /* snow */
 (()=>{const c=$('#snow'),x=c.getContext('2d');let f=[];
@@ -252,11 +186,10 @@ if(isIG) $('#iab').classList.add('show');
 
 /* countdown: switches itself from Christmas to New Year */
 function tick(){
-  const now=new Date(), y=now.getFullYear();
-  const xmas=new Date(y,11,25), ny=new Date(y+1,0,1);
+  const now=new Date(), y=now.getFullYear(), xmas=new Date(y,11,25), ny=new Date(y+1,0,1);
   let label, target;
   if(now<xmas){label='to Christmas';target=xmas}
-  else if(now<ny){label='to New Year · blessings still count';target=ny}
+  else if(now<ny){label='to New Year';target=ny}
   else {$('#count').innerHTML='🎆 <b>Happy New Year!</b>';return}
   const s=Math.max(0,(target-now)/1000|0), d=s/86400|0, h=s%86400/3600|0, m=s%3600/60|0, sec=s%60;
   $('#count').innerHTML=`${now<xmas?'🎄':'🎆'} <b>${d?d+'d ':''}${h}h ${String(m).padStart(2,'0')}m ${String(sec).padStart(2,'0')}s</b> ${label}`;
@@ -267,174 +200,46 @@ tick();setInterval(tick,1000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* travel strip (duplicated for a seamless loop) */
+/* travel strip */
 const strip=TRAVELS.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c||'Ram'}"><figcaption>${c}</figcaption></figure>`).join('');
 $('#strip').innerHTML=strip+strip;
 
-/* my QR tabs */
-let cur = 0;
+/* QR tabs: open on the wallet in the link, e.g. #gcash or ?w=gotyme */
+const want=(location.hash.slice(1)||new URLSearchParams(location.search).get('w')||'').toLowerCase();
+let cur=Math.max(0,MY_QRS.findIndex(q=>q.wallet.toLowerCase()===want));
 function renderQr(){
-  $('#tabs').innerHTML = MY_QRS.map((q,i)=>`<button class="tab ${i===cur?'on':''}" data-i="${i}">${q.wallet}</button>`).join('');
-  const q = MY_QRS[cur];
-  $('#qrcard').innerHTML = `<div class="w">${q.wallet}</div><div class="n">${q.name}</div>
-    <img src="${q.img}" alt="${q.wallet} QR" onerror="this.outerHTML='<div class=ph>QR coming soon</div>'">`;
+  $('#tabs').innerHTML=MY_QRS.map((q,i)=>`<button class="tab ${i===cur?'on':''}" data-i="${i}">${q.wallet}</button>`).join('');
+  const q=MY_QRS[cur];
+  $('#qrcard').innerHTML=`<div class="w">${q.wallet}</div><div class="n">${q.name}</div><img src="${q.img}" alt="${q.wallet} QR">`;
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;renderQr()});
 }
 renderQr();
-$('#saveQr').onclick = async ()=>{
+if(want&&MY_QRS[cur].wallet.toLowerCase()===want) setTimeout(()=>$('#qr').scrollIntoView({behavior:'smooth'}),600);
+
+function showModal(src){$('#modalImg').src=src;$('#modal').classList.add('show')}
+$('#modalClose').onclick=()=>$('#modal').classList.remove('show');
+$('#saveQr').onclick=async()=>{
   const q=MY_QRS[cur];
+  if(isIG){showModal(q.img);return}   // Instagram's browser blocks downloads: long-press instead
   try{
     const b=await (await fetch(q.img)).blob(), file=new File([b],`${q.wallet}-QR-ameltaps.jpg`,{type:b.type});
-    if(isIG){showModal(q.img);return}
     if(isMobile&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=file.name;a.click();toast('Saved. Scan it from your gallery 🎁');
   }catch(e){showModal(q.img)}
 };
-function showModal(src){$('#modalImg').src=src;$('#modal').classList.add('show')}
-$('#modalClose').onclick=()=>$('#modal').classList.remove('show');
 
-/* IG button: open the app on phones */
-$('#igBtn').onclick=e=>{
+/* IG buttons: open the Instagram app on phones, fall back to the web */
+document.querySelectorAll('.igLink').forEach(a=>a.onclick=e=>{
   if(!isMobile||isIG) return;
   e.preventDefault(); const t=Date.now();
-  location.href='instagram://user?username=ameltaps';
-  setTimeout(()=>{if(!document.hidden&&Date.now()-t<1600) location.href='https://instagram.com/ameltaps'},1200);
-};
+  location.href=`instagram://user?username=${IG}`;
+  setTimeout(()=>{if(!document.hidden&&Date.now()-t<1600) location.href=`https://instagram.com/${IG}`},1200);
+});
 
-/* share page */
 $('#sharePage').onclick=async()=>{
-  const url='https://'+SITE+'/';
-  if(navigator.share){try{await navigator.share({title:'Secret Santa 2026',text:'Make your Secret Santa QR story in 10 sec 🎅',url});return}catch(e){return}}
-  try{await navigator.clipboard.writeText(url);toast('Link copied 🔗')}catch(e){toast(url)}
+  if(navigator.share){try{await navigator.share({title:"Ram's Secret Santa 🎅",url:SITE})}catch(e){}return}
+  try{await navigator.clipboard.writeText(SITE);toast('Link copied 🔗')}catch(e){toast(SITE)}
 };
-
-/* ===== story maker ===== */
-const cv=$('#story'), g=cv.getContext('2d'), W=1080, H=1920;
-let qrImg=null;
-const avatar=new Image(); avatar.src='img/avatar.jpg'; avatar.onload=()=>draw();
-
-function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function seeded(n){let s=n;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0)>>>0)/4294967296}
-
-function draw(){
-  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#141b25');bg.addColorStop(1,'#07090d');
-  g.fillStyle=bg;g.fillRect(0,0,W,H);
-  // string lights (like the fairy-light photo)
-  const r=seeded(11);
-  for(let i=0;i<70;i++){const x=r()*W,y=r()*620,rad=r()*22+6;
-    const gl=g.createRadialGradient(x,y,0,x,y,rad);gl.addColorStop(0,'rgba(242,196,109,.55)');gl.addColorStop(1,'rgba(242,196,109,0)');
-    g.fillStyle=gl;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}
-  g.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<90;i++){g.beginPath();g.arc(r()*W,r()*H,r()*2.4+.8,0,7);g.fill()}
-  g.strokeStyle='rgba(242,196,109,.5)';g.lineWidth=3;rr(40,40,W-80,H-80,36);g.stroke();
-
-  g.textAlign='center';
-  g.fillStyle='#f2c46d';g.font='800 32px Inter';g.letterSpacing='9px';g.fillText('🎅  SECRET SANTA 2026',W/2,170);g.letterSpacing='0px';
-  g.fillStyle='#f5efe4';g.font='150px Anton';g.fillText('PASS THE',W/2,350);
-  g.fillStyle='#f2c46d';g.fillText('BLESSING.',W/2,500);
-
-  g.font='600 34px Inter';
-  ['Post your QR with this template','Never post what you receive','Big or small, every blessing counts ❤️']
-    .forEach((t,i)=>{g.fillStyle='rgba(245,239,228,.9)';g.fillText(t,W/2,585+i*52)});
-
-  const wish=$('#wishin').value.trim();
-  const cx=170,cy=770,cw=740,ch=wish?780:840;
-  g.save();g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=60;g.shadowOffsetY=20;g.fillStyle='#fff';rr(cx,cy,cw,ch,44);g.fill();g.restore();
-  g.fillStyle='#d6333f';rr(cx+cw/2-140,cy-34,280,68,34);g.fill();
-  g.fillStyle='#fff';g.font='800 30px Inter';g.letterSpacing='4px';g.fillText($('#wallet').value.toUpperCase(),W/2,cy+11);g.letterSpacing='0px';
-  const nm=$('#name').value.trim();
-  g.fillStyle='#1c1c1c';g.font='800 42px Inter';if(nm)g.fillText(nm,W/2,cy+104);
-  const qs=wish?560:590, qx=W/2-qs/2, qy=cy+(nm?140:100);
-  if(qrImg){
-    const z=+$('#zoom').value, ox=+$('#ox').value, oy=+$('#oy').value;
-    const side=Math.min(qrImg.width,qrImg.height)/z;
-    const sx=qrImg.width/2-side/2+ox*qrImg.width, sy=qrImg.height/2-side/2+oy*qrImg.height;
-    g.save();rr(qx,qy,qs,qs,16);g.clip();g.fillStyle='#fff';g.fillRect(qx,qy,qs,qs);g.drawImage(qrImg,sx,sy,side,side,qx,qy,qs,qs);g.restore();
-  }else{
-    g.setLineDash([18,14]);g.strokeStyle='#c9c9c9';g.lineWidth=4;rr(qx,qy,qs,qs,20);g.stroke();g.setLineDash([]);
-    g.fillStyle='#9a9a9a';g.font='700 40px Inter';g.fillText('Your QR here',W/2,qy+qs/2+14);
-  }
-  g.fillStyle='#8a8a8a';g.font='500 26px Inter';g.fillText('Transfer fees may apply',W/2,cy+ch-30);
-
-  if(wish){g.fillStyle='#2ec4b6';g.font='800 36px Inter';g.fillText('🎁 Wish list: '+wish,W/2,cy+ch+78)}
-
-  // viral footer with Ram's avatar
-  const ay=wish?1722:1700;
-  if(avatar.complete&&avatar.naturalWidth){
-    g.save();g.beginPath();g.arc(W/2-250,ay+16,44,0,7);g.closePath();g.clip();g.drawImage(avatar,W/2-294,ay-28,88,88);g.restore();
-    g.strokeStyle='#f2c46d';g.lineWidth=4;g.beginPath();g.arc(W/2-250,ay+16,46,0,7);g.stroke();
-  }
-  g.textAlign='left';
-  g.fillStyle='#f5efe4';g.font='700 32px Inter';g.fillText('Make yours in 10 sec',W/2-180,ay);
-  g.fillStyle='#f2c46d';g.font='800 34px Inter';g.fillText(SITE,W/2-180,ay+46);
-  g.textAlign='center';
-  g.fillStyle='rgba(245,239,228,.65)';g.font='600 28px Inter';g.fillText('template by '+HANDLE+'  ·  Merry Christmas 🎄',W/2,wish?1845:1830);
-}
-
-/* auto-detect the QR, crop to it and guess the wallet */
-function guessWallet(data){
-  const d=(data||'').toUpperCase();
-  if(d.includes('WISE.COM'))return 'Wise';
-  if(d.includes('GXCH'))return 'GCash';
-  if(d.includes('PAPH')||d.includes('PYMY')||d.includes('MAYA'))return 'Maya';
-  if(d.includes('GOTY'))return 'GoTyme';
-  if(d.includes('BNOR'))return 'BDO';
-  if(d.includes('BOPI'))return 'BPI';
-  return null;
-}
-function autoCrop(im){
-  if(!window.jsQR)return null;
-  const scale=Math.min(1,1000/Math.max(im.width,im.height));
-  const c=document.createElement('canvas');c.width=im.width*scale|0;c.height=im.height*scale|0;
-  const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
-  const res=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'});
-  if(!res)return null;
-  const L=res.location, xs=[L.topLeftCorner.x,L.topRightCorner.x,L.bottomLeftCorner.x,L.bottomRightCorner.x].map(v=>v/scale),
-        ys=[L.topLeftCorner.y,L.topRightCorner.y,L.bottomLeftCorner.y,L.bottomRightCorner.y].map(v=>v/scale);
-  const minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);
-  const side=Math.max(maxx-minx,maxy-miny)*1.16, cx=(minx+maxx)/2, cy=(miny+maxy)/2;
-  return {zoom:Math.min(6,Math.min(im.width,im.height)/side), ox:(cx-im.width/2)/im.width, oy:(cy-im.height/2)/im.height, data:res.data};
-}
-function loadQr(im){
-  qrImg=im; const a=autoCrop(im);
-  if(a){
-    $('#zoom').value=a.zoom.toFixed(3);$('#ox').value=a.ox.toFixed(3);$('#oy').value=a.oy.toFixed(3);
-    const w=guessWallet(a.data); if(w) $('#wallet').value=w;
-    $('#auto').textContent='✨ QR found and cropped'+(w?` · looks like ${w}`:'');
-  }else{
-    const z=Math.max(1,Math.min(4,Math.max(im.width,im.height)/Math.min(im.width,im.height)*0.9));
-    $('#zoom').value=z.toFixed(2);$('#ox').value=0;$('#oy').value=0;
-    $('#auto').textContent='Couldn\'t spot the QR. Use "Adjust the crop" below.';
-    $('#fine').open=true;
-  }
-  $('#fine').classList.add('show');draw();
-}
-
-$('#drop').onclick=()=>$('#file').click();
-$('#file').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  const im=new Image();
-  im.onload=()=>{loadQr(im);$('#story').scrollIntoView({behavior:'smooth',block:'center'})};
-  im.src=URL.createObjectURL(f);
-};
-['zoom','ox','oy','name','wallet','wishin'].forEach(id=>$('#'+id).addEventListener('input',draw));
-
-$('#dl').onclick=()=>{
-  if(!qrImg){toast('Upload your QR first');$('#drop').scrollIntoView({behavior:'smooth',block:'center'});return}
-  draw();
-  cv.toBlob(async b=>{
-    const file=new File([b],'secret-santa-story.png',{type:'image/png'});
-    if(isIG){showModal(URL.createObjectURL(b));return}
-    if(isMobile&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){}}
-    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=file.name;a.click();toast('Saved 🎁 Now post it and tag @ameltaps');
-  },'image/png');
-};
-
-/* test hook: ?demo=qr/gcash.jpg pre-loads a QR */
-const demo=new URLSearchParams(location.search).get('demo');
-if(demo){const im=new Image();im.onload=()=>{$('#name').value='Geramel T.';$('#wishin').value=new URLSearchParams(location.search).get('wish')||'';loadQr(im)};im.src=demo}
-
-document.fonts.ready.then(()=>Promise.all([document.fonts.load('150px Anton'),document.fonts.load('800 34px Inter'),document.fonts.load('600 34px Inter')])).then(draw);
-draw();
 </script>
 </body>
 </html>
