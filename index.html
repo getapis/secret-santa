@@ -54,6 +54,9 @@
   .qrcard .n{font:800 19px Inter;margin:2px 0 12px}
   .qrcard img{width:100%;max-width:340px;max-height:540px;object-fit:contain;margin:0 auto;border-radius:10px}
   .hint{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+  .abroad{border-radius:24px;padding:24px 20px;background:linear-gradient(160deg,#16262a,#0e131a);border:1px solid rgba(159,232,112,.35)}
+  .flags{font-size:13px;font-weight:700;letter-spacing:.04em;color:#9fe870;margin-top:8px}
+  .btn-wise{background:#9fe870;color:#163300}
 
   /* wish list */
   .wish{position:relative;border-radius:24px;overflow:hidden;padding:26px 22px;background:linear-gradient(135deg,#17202b,#0e131a);border:1px solid rgba(46,196,182,.35)}
@@ -98,15 +101,32 @@
     <p class="sub">Big or small, every blessing counts. ❤️</p>
     <div class="count" id="count">⏳ <b>…</b></div>
     <div class="row">
-      <a class="btn btn-gold" href="#qr">🎁 Send a blessing</a>
+      <a class="btn btn-gold" href="#abroad">🎁 Send a blessing</a>
       <a class="btn btn-ghost igLink" href="https://instagram.com/ameltaps" target="_blank" rel="noopener">Follow @ameltaps</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+  <section id="abroad" class="reveal">
+    <div class="abroad">
+      <div class="kicker" style="color:#9fe870">From abroad? 🌍</div>
+      <h2 class="display">Send with Wise</h2>
+      <p class="lead">Pay in your own currency, from anywhere. Scan the QR or tap the button.</p>
+      <div class="flags">Australia · USA · UK · Canada · Singapore · UAE · Europe</div>
+      <div class="qrcard" style="margin-top:18px">
+        <div class="w">Wise</div><div class="n">@geramelduasot2</div>
+        <img src="qr/wise.jpg" alt="Wise QR">
+      </div>
+      <div class="row">
+        <a class="btn btn-wise" href="https://wise.com/pay/me/geramelduasot2" target="_blank" rel="noopener">Pay with Wise →</a>
+        <button class="btn btn-ghost" id="saveWise">⬇ Save QR</button>
+      </div>
+    </div>
+  </section>
+
   <section id="qr" class="reveal">
-    <div class="kicker">My QR codes</div>
+    <div class="kicker">In the Philippines 🇵🇭</div>
     <h2 class="display">Send a blessing</h2>
     <p class="lead">Pick your app. Save the QR, then scan it from your gallery.</p>
     <div class="tabs" id="tabs"></div>
@@ -160,7 +180,6 @@ const MY_QRS = [
   { wallet: 'GCash',  name: 'Geramel T.',       img: 'qr/gcash.jpg'  },
   { wallet: 'GoTyme', name: 'Geramel Tapis',    img: 'qr/gotyme.jpg' },
   { wallet: 'BDO',    name: 'Ram',              img: 'qr/bdo.jpg'    },
-  { wallet: 'Wise',   name: 'Abroad? Use Wise', img: 'qr/wise.jpg'   },
 ];
 const TRAVELS = [
   ['athens','Athens'],['ride',''],['aberdeen','Aberdeen'],['island',''],['malta','Malta'],['peak',''],
@@ -206,6 +225,7 @@ $('#strip').innerHTML=strip+strip;
 
 /* QR tabs: open on the wallet in the link, e.g. #gcash or ?w=gotyme */
 const want=(location.hash.slice(1)||new URLSearchParams(location.search).get('w')||'').toLowerCase();
+if(want==='wise'||want==='abroad') setTimeout(()=>$('#abroad').scrollIntoView({behavior:'smooth'}),600);
 let cur=Math.max(0,MY_QRS.findIndex(q=>q.wallet.toLowerCase()===want));
 function renderQr(){
   $('#tabs').innerHTML=MY_QRS.map((q,i)=>`<button class="tab ${i===cur?'on':''}" data-i="${i}">${q.wallet}</button>`).join('');
@@ -218,15 +238,16 @@ if(want&&MY_QRS[cur].wallet.toLowerCase()===want) setTimeout(()=>$('#qr').scroll
 
 function showModal(src){$('#modalImg').src=src;$('#modal').classList.add('show')}
 $('#modalClose').onclick=()=>$('#modal').classList.remove('show');
-$('#saveQr').onclick=async()=>{
-  const q=MY_QRS[cur];
+async function saveImg(q){
   if(isIG){showModal(q.img);return}   // Instagram's browser blocks downloads: long-press instead
   try{
     const b=await (await fetch(q.img)).blob(), file=new File([b],`${q.wallet}-QR-ameltaps.jpg`,{type:b.type});
     if(isMobile&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=file.name;a.click();toast('Saved. Scan it from your gallery 🎁');
   }catch(e){showModal(q.img)}
-};
+}
+$('#saveQr').onclick=()=>saveImg(MY_QRS[cur]);
+$('#saveWise').onclick=()=>saveImg({wallet:'Wise',img:'qr/wise.jpg'});
 
 /* IG buttons: open the Instagram app on phones, fall back to the web */
 document.querySelectorAll('.igLink').forEach(a=>a.onclick=e=>{
